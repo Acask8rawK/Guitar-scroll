@@ -1,26 +1,98 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --background: #f4f2ed;
+  --surface: #e9e6df;
+  --foreground: #181816;
+  --muted: #625f58;
+  --accent: #92754a;
+  --accent-ink: #80643d;
+  --accent-soft: rgba(146, 117, 74, 0.11);
+  --line: rgba(24, 24, 22, 0.12);
+  --line-strong: rgba(24, 24, 22, 0.24);
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+  scroll-behavior: smooth;
+  scroll-padding-top: 1rem;
 }
 
 body {
+  min-width: 20rem;
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(146, 117, 74, 0.22);
+}
+
+a {
+  -webkit-tap-highlight-color: rgba(146, 117, 74, 0.18);
+}
+
+a:focus-visible {
+  border-radius: 0.25rem;
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 4px;
+}
+
+.hero-glow {
+  position: absolute;
+  right: -12rem;
+  bottom: -18rem;
+  width: min(48rem, 78vw);
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle,
+    rgba(146, 117, 74, 0.14),
+    transparent 68%
+  );
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+@media (forced-colors: active) {
+  a:focus-visible {
+    outline-color: CanvasText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
