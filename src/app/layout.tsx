@@ -16,6 +16,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://guitar-scroll.vercel.app/"),
+  alternates: {
+    canonical: "/",
+  },
   title: {
     default: "Aster One — Every note begins within",
     template: "%s · Aster Instruments",
